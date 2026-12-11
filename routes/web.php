@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\BudgetController;
@@ -40,6 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('vendors', VendorController::class)->only(['index']);
     Route::resource('events', EventController::class)->only(['index', 'show']);
     Route::get('invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
+    Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 });
 
 require __DIR__ . '/auth.php';

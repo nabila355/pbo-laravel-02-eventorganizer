@@ -60,7 +60,7 @@
                                 <span class="font-medium">{{ $count }}</span>
                             </div>
                             <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
-                                <div class="bg-indigo-500 h-2 rounded-full" style="width: {{ $percent }}%"></div>
+                                <div class="bg-indigo-500 h-2 rounded-full" @style(['width: ' . $percent . ' %'])></div>
                             </div>
                         </li>
                         @endforeach
