@@ -27,7 +27,7 @@ class BudgetController extends Controller
                 $event,
                 $vendor,
                 (int) $data['quantity'],
-                $data['item_name'] ?: $vendor->name
+                $data['item_name'] ?? $vendor->name
             );
         } catch (BudgetExceededException $e) {
             return back()->withInput()->withErrors(['budget' => $e->getMessage()]);
