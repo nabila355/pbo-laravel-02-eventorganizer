@@ -10,8 +10,11 @@
         <x-input-label for="type" value="Tipe Vendor" />
         <select id="type" name="type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
             <option value="">-- Pilih tipe --</option>
-            <option value="stage" @selected(old('type', $vendor->type ?? '') === 'stage')>Panggung (tarif per jam)</option>
-            <option value="catering" @selected(old('type', $vendor->type ?? '') === 'catering')>Katering (tarif per porsi)</option>
+            @foreach (\App\Models\Vendor::TYPES as $value => $info)
+            <option value="{{ $value }}" @selected(old('type', $vendor->type ?? '') === $value)>
+                {{ $info['label'] }} (tarif per {{ $info['unit'] }})
+            </option>
+            @endforeach
         </select>
         <x-input-error :messages="$errors->get('type')" class="mt-2" />
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Validation\Rule;
 use App\Models\Vendor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -61,7 +62,7 @@ class VendorController extends Controller
     {
         return $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'type' => ['required', 'in:stage,catering'],
+            'type' => ['required', Rule::in(array_keys(Vendor::TYPES))],
             'base_rate' => ['required', 'numeric', 'min:0'],
             'contact' => ['nullable', 'string', 'max:255'],
         ]);

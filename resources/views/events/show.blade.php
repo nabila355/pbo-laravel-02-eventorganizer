@@ -192,7 +192,7 @@
                                 <td class="px-4 py-3 font-medium text-gray-900">{{ $budget->item_name }}</td>
                                 <td class="px-4 py-3">{{ $budget->vendor->name }}</td>
                                 <td class="px-4 py-3">
-                                    {{ $budget->quantity }} {{ $budget->vendor->type === 'stage' ? 'jam' : 'porsi' }}
+                                    {{ $budget->vendor->unit_label }}
                                 </td>
                                 <td class="px-4 py-3">{{ \App\Support\CurrencyFormatter::rupiah($budget->cost) }}</td>
                                 @if (auth()->user()->role === 'admin')
@@ -225,7 +225,7 @@
                             <option value="">-- Pilih vendor --</option>
                             @foreach ($vendors as $vendor)
                             <option value="{{ $vendor->id }}" @selected((string) old('vendor_id')===(string) $vendor->id)>
-                                {{ $vendor->name }} ({{ $vendor->type === 'stage' ? 'per jam' : 'per porsi' }})
+                                {{ $vendor->name }} (per {{ $vendor->unit_label }})
                             </option>
                             @endforeach
                         </select>

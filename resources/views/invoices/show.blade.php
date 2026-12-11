@@ -65,7 +65,7 @@
                         <tr>
                             <td class="px-4 py-3">{{ $budget->item_name }}</td>
                             <td class="px-4 py-3">
-                                {{ $budget->quantity }} {{ $budget->vendor->type === 'stage' ? 'jam' : 'porsi' }}
+                                {{ $budget->quantity }} {{ $budget->vendor->unit_label }}
                             </td>
                             <td class="px-4 py-3 text-right">
                                 {{ \App\Support\CurrencyFormatter::rupiah($budget->cost) }}

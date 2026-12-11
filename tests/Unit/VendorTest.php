@@ -10,6 +10,13 @@ use Tests\TestCase;
 
 class VendorTest extends TestCase
 {
+    public function test_decoration_vendor_dihitung_per_meter_persegi(): void
+    {
+        $vendor = new \App\Domain\DecorationVendor('Dekor Cantik', 150000, 10);
+
+        $this->assertEquals(1500000, $vendor->calculateCost());
+        $this->assertSame('Dekorasi', $vendor->getType());
+    }
     public function test_stage_vendor_dihitung_per_jam(): void
     {
         $vendor = new StageVendor('Panggung Jaya', 500000, 6);

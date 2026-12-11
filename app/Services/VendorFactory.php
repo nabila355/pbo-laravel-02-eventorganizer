@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Domain\DecorationVendor;
 use App\Domain\CateringVendor;
 use App\Domain\EventVendor;
 use App\Domain\StageVendor;
@@ -17,6 +18,7 @@ class VendorFactory
             'stage' => new StageVendor($vendor->name, (float) $vendor->base_rate, $quantity),
             'catering' => new CateringVendor($vendor->name, (float) $vendor->base_rate, $quantity),
             default => throw new InvalidArgumentException("Tipe vendor '{$vendor->type}' tidak dikenal."),
+            'decoration' => new DecorationVendor($vendor->name, (float) $vendor->base_rate, $quantity),
         };
     }
 }
