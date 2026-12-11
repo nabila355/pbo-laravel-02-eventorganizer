@@ -21,6 +21,9 @@
                     <x-nav-link :href="route('vendors.index')" :active="request()->routeIs('vendors.*')">
                         Vendor
                     </x-nav-link>
+                    <x-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
+                        Event
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -81,6 +84,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('vendors.index')" :active="request()->routeIs('vendors.*')">
                 Vendor
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
+                Event
             </x-responsive-nav-link>
         </div>
 

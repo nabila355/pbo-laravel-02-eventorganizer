@@ -8,6 +8,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
+    public const STATUSES = [
+        'draft' => 'Draft',
+        'confirmed' => 'Dikonfirmasi',
+        'ongoing' => 'Berlangsung',
+        'completed' => 'Selesai',
+        'cancelled' => 'Dibatalkan',
+    ];
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUSES[$this->status] ?? $this->status;
+    }
     protected $fillable = [
         'client_id',
         'name',
