@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\VendorController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -19,12 +20,14 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    // Semua user yang login boleh melihat daftar klien
+    // Semua user yang login boleh melihat daftar
     Route::resource('clients', ClientController::class)->only(['index']);
+    Route::resource('vendors', VendorController::class)->only(['index']);
 
     // Hanya admin yang boleh tambah, ubah, dan hapus
     Route::middleware('role:admin')->group(function () {
         Route::resource('clients', ClientController::class)->except(['index', 'show']);
+        Route::resource('vendors', VendorController::class)->except(['index', 'show']);
     });
 });
 
