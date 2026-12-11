@@ -49,6 +49,7 @@ class EventController extends Controller
             'client',
             'rundowns' => fn($query) => $query->orderBy('start_time'),
             'budgets.vendor',
+            'invoices' => fn($query) => $query->latest(),
         ]);
 
         $summary = $budgetService->summary($event);

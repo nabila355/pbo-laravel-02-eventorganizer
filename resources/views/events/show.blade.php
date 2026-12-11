@@ -248,6 +248,64 @@
                 </form>
                 @endif
             </div>
+            {{-- ===================== INVOICE ===================== --}}
+            <div class="bg-white shadow-sm sm:rounded-lg p-6">
+                <h3 class="font-semibold text-lg text-gray-800 mb-4">Invoice</h3>
+
+                @if ($errors->has('invoice'))
+                <div class="mb-4 p-4 bg-red-100 text-red-800 rounded-md text-sm">
+                    {{ $errors->first('invoice') }}
+                </div>
+                @endif
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm text-left">
+                        <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+                            <tr>
+                                <th class="px-4 py-3">Nomor</th>
+                                <th class="px-4 py-3">Subtotal</th>
+                                <th class="px-4 py-3">Margin</th>
+                                <th class="px-4 py-3">Total Tagihan</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            @forelse ($event->invoices as $invoice)
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-gray-900">{{ $invoice->invoice_number }}</td>
+                                <td class="px-4 py-3">{{ \App\Support\CurrencyFormatter::rupiah($invoice->subtotal) }}</td>
+                                <td class="px-4 py-3">{{ $invoice->margin_percent }}%</td>
+                                <td class="px-4 py-3">{{ \App\Support\CurrencyFormatter::rupiah($invoice->total) }}</td>
+                                <td class="px-4 py-3">{{ $invoice->status === 'paid' ? 'Lunas' : 'Belum bayar' }}</td>
+                                <td class="px-4 py-3">
+                                    <a href="{{ route('invoices.show', $invoice) }}"
+                                        class="text-indigo-600 hover:underline">Lihat</a>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="6" class="px-4 py-6 text-center text-gray-500">Belum ada invoice.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (auth()->user()->role === 'admin')
+                <form method="POST" action="{{ route('events.invoices.store', $event) }}"
+                    class="mt-6 flex flex-wrap items-end gap-3 border-t pt-4">
+                    @csrf
+                    <div>
+                        <x-input-label for="margin_percent" value="Margin keuntungan (%)" />
+                        <x-text-input id="margin_percent" name="margin_percent" type="number" min="0" max="100"
+                            class="mt-1 block w-40" :value="old('margin_percent', 20)" required />
+                        <x-input-error :messages="$errors->get('margin_percent')" class="mt-1" />
+                    </div>
+                    <x-primary-button>Buat Invoice dari Anggaran</x-primary-button>
+                </form>
+                @endif
+            </div>
         </div>
     </div>
 </x-app-layout>
