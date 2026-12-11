@@ -2,6 +2,7 @@
 
 namespace App\Domain;
 
+use App\Support\CurrencyFormatter;
 use App\Interfaces\BudgetCalculableInterface;
 use InvalidArgumentException;
 
@@ -41,10 +42,10 @@ abstract class EventVendor implements BudgetCalculableInterface
     public function getSummary(): string
     {
         return sprintf(
-            '%s (%s) - Biaya: Rp %s',
+            '%s (%s) - Biaya: %s',
             $this->name,
             $this->getType(),
-            number_format($this->calculateCost(), 0, ',', '.')
+            CurrencyFormatter::rupiah($this->calculateCost())
         );
     }
 }
