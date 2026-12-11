@@ -192,7 +192,9 @@
                                 <td class="px-4 py-3 font-medium text-gray-900">{{ $budget->item_name }}</td>
                                 <td class="px-4 py-3">{{ $budget->vendor->name }}</td>
                                 <td class="px-4 py-3">
-                                    {{ $budget->vendor->unit_label }}
+                                <td class="px-4 py-3">
+                                    {{ $budget->quantity }} {{ $budget->vendor->unit_label }}
+                                </td>
                                 </td>
                                 <td class="px-4 py-3">{{ \App\Support\CurrencyFormatter::rupiah($budget->cost) }}</td>
                                 @if (auth()->user()->role === 'admin')
@@ -232,7 +234,7 @@
                         <x-input-error :messages="$errors->get('vendor_id')" class="mt-1" />
                     </div>
                     <div>
-                        <x-input-label for="quantity" value="Jumlah (jam / porsi)" />
+                        <x-input-label for="quantity" value="Jumlah (jam / porsi / m²)" />
                         <x-text-input id="quantity" name="quantity" type="number" min="1"
                             class="mt-1 block w-full" :value="old('quantity')" required />
                         <x-input-error :messages="$errors->get('quantity')" class="mt-1" />
