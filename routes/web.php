@@ -1,9 +1,11 @@
 <?php
 
-use App\Http\Controllers\EventController;
-use App\Http\Controllers\VendorController;
+use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RundownController;
+use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,6 +29,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('clients', ClientController::class)->except(['index', 'show']);
         Route::resource('vendors', VendorController::class)->except(['index', 'show']);
         Route::resource('events', EventController::class)->except(['index', 'show']);
+        Route::resource('events.rundowns', RundownController::class)->shallow()->only(['store', 'edit', 'update', 'destroy']);
+        Route::resource('events.budgets', BudgetController::class)->shallow()->only(['store', 'destroy']);
     });
 
     // Semua user yang login boleh melihat

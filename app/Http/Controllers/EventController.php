@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Vendor;
+use App\Services\EventBudgetService;
 use App\Models\Client;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
@@ -41,11 +43,18 @@ class EventController extends Controller
             ->with('success', 'Event berhasil dibuat.');
     }
 
-    public function show(Event $event): View
+    public function show(Event $event, EventBudgetService $budgetService): View
     {
-        $event->load('client');
+        $event->load([
+            'client',
+            'rundowns' => fn($query) => $query->orderBy('start_time'),
+            'budgets.vendor',
+        ]);
 
-        return view('events.show', compact('event'));
+        $summary = $budgetService->summary($event);
+        $vendors = Vendor::orderBy('name')->get();
+
+        return view('events.show', compact('event', 'summary', 'vendors'));
     }
 
     public function edit(Event $event): View
